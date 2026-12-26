@@ -60,6 +60,35 @@
       .catch(function () { $('load-error').hidden = false; });
   }
 
+  /* ---------- welcome teaser: one real sample question, rotating ---------- */
+  var teaserQs = [];
+  var teaserIdx = 0;
+  var teaserTimer = null;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function showTeaser() {
+    var b = $('teaser-bubble');
+    if (!teaserQs.length) return;
+    b.hidden = false;
+    b.classList.remove('teaser-in');
+    void b.offsetWidth;
+    $('teaser-text').textContent = teaserQs[teaserIdx].question;
+    b.classList.add('teaser-in');
+  }
+  function startTeaser() {
+    if (!BANK || !BANK.questions || !BANK.questions.length) return;
+    var easy = BANK.questions.filter(function (q) { return q.difficulty === 'easy'; });
+    teaserQs = shuffle(easy.length ? easy : BANK.questions).slice(0, 12);
+    teaserIdx = 0;
+    showTeaser();
+    if (reduceMotion || teaserTimer) return;
+    teaserTimer = setInterval(function () {
+      if (!$('screen-welcome').classList.contains('active') || document.hidden) return;
+      teaserIdx = (teaserIdx + 1) % teaserQs.length;
+      if (teaserIdx === 0) teaserQs = shuffle(teaserQs);
+      showTeaser();
+    }, 6500);
+  }
+
   /* ---------- draw questions ---------- */
   /* Each game is a shuffled mix of difficulties — mostly easy and medium,
      only one or two hard ones (owner's call, 26 Dec 2026: the games felt too difficult):
@@ -602,10 +631,26 @@
       if (saved && !saved.finished && saved.qids && saved.done.length < saved.qids.length) {
         $('resume-line').hidden = false;
       }
+      if (BANK && BANK.totalQuestions) {
+        $('bank-count').textContent = BANK.totalQuestions.toLocaleString('en-IN');
+        $('bank-line').hidden = false;
+      }
+      startTeaser();
     });
 
     $('choose-10').addEventListener('click', function () { chooseMode(10); });
     $('choose-20').addEventListener('click', function () { chooseMode(20); });
+    $('mascot').addEventListener('click', function () {
+      var m = $('mascot');
+      m.classList.remove('wiggle');
+      void m.offsetWidth;
+      m.classList.add('wiggle');
+      if (teaserQs.length) { teaserIdx = (teaserIdx + 1) % teaserQs.length; showTeaser(); }
+    });
+    $('mascot').addEventListener('keydown', function (ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); $('mascot').click(); }
+    });
+    $('mascot').addEventListener('animationend', function () { $('mascot').classList.remove('wiggle'); });
     $('resume-btn').addEventListener('click', resumeGame);
     $('board-link').addEventListener('click', function () { boardTab = 'open'; renderBoard(); show('screen-board'); });
 
