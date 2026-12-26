@@ -61,15 +61,16 @@
   }
 
   /* ---------- draw questions ---------- */
-  /* Each game is a shuffled mix of difficulties:
-     10-question game: 4 easy, 3 medium, 3 hard
-     20-question game: 7 easy, 7 medium, 6 hard
+  /* Each game is a shuffled mix of difficulties — mostly easy and medium,
+     only one or two hard ones (owner's call, 26 Dec 2026: the games felt too difficult):
+     10-question game: 5 easy, 4 medium, 1 hard
+     20-question game: 9 easy, 9 medium, 2 hard
      Least-used questions are preferred inside each difficulty pool.
      If a pool runs short, the gap is filled from the other pools. */
   function drawQuestions(mode) {
     var need = mode === 20
-      ? { easy: 7, medium: 7, hard: 6 }
-      : { easy: 4, medium: 3, hard: 3 };
+      ? { easy: 9, medium: 9, hard: 2 }
+      : { easy: 5, medium: 4, hard: 1 };
     var usage = loadJSON(LS_USAGE, {});
     var picked = [];
     var byDiff = { easy: [], medium: [], hard: [] };
