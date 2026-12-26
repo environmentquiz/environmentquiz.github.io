@@ -215,6 +215,9 @@
     $('feedback-verdict').className = correct ? 'good' : 'bad';
     $('feedback-correct').textContent = 'Answer: ' + q.correctAnswer;
     $('feedback-why').textContent = q.explanation;
+    var tk = $('feedback-takeaway');
+    if (q.takeaway) { tk.textContent = 'Takeaway: ' + q.takeaway; tk.hidden = false; }
+    else { tk.hidden = true; }
     var src = $('feedback-source');
     if (q.sourceUrl) {
       src.innerHTML = 'Source: <a href="' + esc(q.sourceUrl) + '" target="_blank" rel="noopener">' + esc(q.sourceName || q.sourceUrl) + '</a>';
@@ -386,6 +389,18 @@
     $('ring-pct').textContent = pct + '%';
     $('result-score').textContent = 'You got ' + score + ' out of ' + total + ' right';
     $('result-meta').textContent = 'Time: ' + fmtTime(timeSec) + '  \u00b7  Rank #' + rank + ' on the ' + (key ? 'event board' : 'open board');
+    // what the player learned: one takeaway per question just played
+    var learnedList = $('learned-list');
+    learnedList.innerHTML = '';
+    game.qids.forEach(function (qid) {
+      var qq = byId[qid];
+      if (qq && qq.takeaway) {
+        var li = document.createElement('li');
+        li.textContent = qq.takeaway;
+        learnedList.appendChild(li);
+      }
+    });
+    $('learned').hidden = learnedList.children.length === 0;
     show('screen-result');
     // animate the ring
     var C = 414.7;
