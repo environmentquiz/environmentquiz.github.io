@@ -631,10 +631,6 @@
       if (saved && !saved.finished && saved.qids && saved.done.length < saved.qids.length) {
         $('resume-line').hidden = false;
       }
-      if (BANK && BANK.totalQuestions) {
-        $('bank-count').textContent = BANK.totalQuestions.toLocaleString('en-IN');
-        $('bank-line').hidden = false;
-      }
       startTeaser();
     });
 

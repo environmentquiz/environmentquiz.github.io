@@ -104,8 +104,6 @@ body {
 @keyframes wiggle { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-6deg) scale(1.06); } 60% { transform: rotate(5deg) scale(1.06); } }
 .mascot.wiggle svg { animation: wiggle .5s ease; }
 
-.bank-line { font-size: 15px; color: var(--forest); text-align: center; margin: 2px 0 14px; }
-.bank-line b { font-weight: 900; }
 
 /* gentle invitation pulse on the quick-game button */
 @keyframes pulseSoft {
