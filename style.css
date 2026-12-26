@@ -176,6 +176,11 @@ input[type="text"]:focus { outline: 3px solid var(--gold); outline-offset: 1px; 
 #feedback-why { margin-bottom: 8px; }
 #feedback-source { font-size: 13.5px; color: #5a6b60; }
 #feedback-source a { color: var(--darkleaf); }
+#feedback-takeaway { margin: 10px 0 2px; font-weight: 700; color: var(--forest); }
+#learned { text-align: left; background: var(--mint); border-radius: 14px; padding: 14px 16px; margin-top: 14px; }
+#learned h3 { font-size: 18px; color: var(--forest); margin: 0 0 8px; }
+#learned-list { margin: 0; padding-left: 20px; }
+#learned-list li { font-size: 15px; margin-bottom: 6px; line-height: 1.45; }
 .feedback-actions { display: grid; gap: 0; }
 .bonus-tag { font-size: 12.5px; font-weight: 800; letter-spacing: 0.1em; color: var(--darkleaf); margin-bottom: 8px; }
 #bonus-text { font-size: 19px; color: var(--forest); margin-bottom: 14px; }
