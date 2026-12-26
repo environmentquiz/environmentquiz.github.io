@@ -61,7 +61,6 @@ body {
 #screen-welcome h1 { animation: fadeUp .55s ease .18s both; }
 #screen-welcome .mascot-zone { animation: fadeUp .55s ease .3s both; }
 #screen-welcome .intro { animation: fadeUp .5s ease .4s both; }
-#screen-welcome .bank-line { animation: fadeUp .5s ease .48s both; }
 #screen-welcome .choice-wrap { animation: fadeUp .5s ease .56s both; }
 #screen-welcome .fine { animation: fadeUp .5s ease .64s both; }
 
